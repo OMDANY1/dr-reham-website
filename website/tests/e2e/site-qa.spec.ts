@@ -143,9 +143,27 @@ test.describe("Dr. Reham Website — Almarai Font, WhatsApp (+966 580779630) & B
       3
     );
 
+    // Powered by OMG footer credit bar
+    const omgLink = page.getByTestId("powered-by-omg");
+    await expect(omgLink).toBeVisible();
+    await expect(omgLink).toHaveAttribute("href", "https://objectivesmg.com/");
+    await expect(omgLink).toHaveAttribute("target", "_blank");
+    const omgImg = omgLink.locator('img[src="/brand/omg-logo.png"]');
+    await expect(omgImg).toBeVisible();
+    const omgLoaded = await omgImg.evaluate(
+      (img: HTMLImageElement) => img.complete && img.naturalWidth > 0
+    );
+    expect(omgLoaded).toBe(true);
+
     await page.screenshot({
       path: `${ARTIFACT_DIR}/plum-redesign-ar-viewport-${w}.png`,
       fullPage: false,
+    });
+
+    const footerEl = page.locator("footer.site-footer");
+    await footerEl.scrollIntoViewIfNeeded();
+    await footerEl.screenshot({
+      path: `${ARTIFACT_DIR}/footer-omg-ar-${w}.png`,
     });
   });
 

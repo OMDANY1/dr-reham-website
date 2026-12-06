@@ -88,8 +88,9 @@ export function Footer({
 
   return (
     <footer className="site-footer">
-      <Container>
-        <div className="site-footer__grid">
+      <div className="site-footer__main">
+        <Container>
+          <div className="site-footer__grid">
           <div>
             <Link href={`/${locale}`} className="site-header__brand">
               <Logo tone="ink" size="compact" decorative />
@@ -242,7 +243,38 @@ export function Footer({
             {activeDisclaimer}
           </p>
         </div>
-      </Container>
+        </Container>
+      </div>
+
+      <div className="site-footer__powered-bar">
+        <Container>
+          <div className="site-footer__powered-inner">
+            <a
+              href="https://objectivesmg.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="site-footer__powered-link"
+              dir="ltr"
+              aria-label={
+                isEn
+                  ? "Powered by OMG — Visit Objectives Marketing Group"
+                  : "بدعم من OMG — زيارة موقع شركة Objectives Marketing Group"
+              }
+              data-testid="powered-by-omg"
+            >
+              <span className="site-footer__powered-text">Powered by</span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/brand/omg-logo.png"
+                alt="OMG"
+                width={44}
+                height={24}
+                className="site-footer__powered-logo"
+              />
+            </a>
+          </div>
+        </Container>
+      </div>
     </footer>
   );
 }
